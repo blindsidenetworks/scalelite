@@ -32,8 +32,22 @@ RSpec.describe 'tenants tasks', type: :task do
       tenant = create(:tenant)
 
       expect { task.invoke }.to output(
-        %r{\tapi_mate: https://api-mate\.example\.com/\?server=https://#{tenant.name}\.scalelite\.example\.com/bigbluebutton/api/&secret=#{tenant.secrets_array[0]}\n}
+        %r{\tapi_mate: https://api-mate\.example\.com/#server=https://#{tenant.name}\.scalelite\.example\.com/bigbluebutton/api/&secret=#{tenant.secrets_array[0]}\n}
       ).to_stdout
+    end
+
+    it 'does not expose the server and secret in the API Mate query string' do
+      allow(Rails.configuration.x).to receive_messages(api_mate_url: 'https://api-mate.example.com/', url_host: 'scalelite.example.com')
+      create(:tenant)
+
+      expect { task.invoke }.not_to output(/api_mate: [^#\n]*(server|secret)=/).to_stdout
+    end
+
+    it 'does not print an API Mate link when API_MATE_URL is not set' do
+      allow(Rails.configuration.x).to receive(:api_mate_url).and_return(nil)
+      create(:tenant)
+
+      expect { task.invoke }.not_to output(/api_mate/).to_stdout
     end
 
     it 'displays a message if there are no tenants' do
