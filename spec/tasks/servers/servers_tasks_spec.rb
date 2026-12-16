@@ -22,8 +22,14 @@ RSpec.describe 'servers tasks', type: :task do
       allow(Rails.configuration.x).to receive(:api_mate_url).and_return('https://api-mate.example.com/')
 
       expect { task.invoke }.to output(
-        /\tapi_mate: #{Regexp.escape("https://api-mate.example.com/?server=#{server.url}&secret=#{server.secret}")}\n/
+        /\tapi_mate: #{Regexp.escape("https://api-mate.example.com/#server=#{server.url}&secret=#{server.secret}")}\n/
       ).to_stdout
+    end
+
+    it 'does not expose the server and secret in the API Mate query string' do
+      allow(Rails.configuration.x).to receive(:api_mate_url).and_return('https://api-mate.example.com/')
+
+      expect { task.invoke }.not_to output(/api_mate: [^#\n]*(server|secret)=/).to_stdout
     end
 
     it 'prints when the server state last changed' do

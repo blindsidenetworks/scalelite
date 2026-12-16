@@ -17,7 +17,7 @@ task tenants: :environment do |_t, _args|
       puts("\tname: #{tenant.name}")
       puts("\tsecrets: #{tenant.secrets}")
       if api_mate_url.present?
-        puts("\tapi_mate: #{api_mate_url}?server=https://#{tenant.name}.#{host_name}/bigbluebutton/api/&secret=#{tenant.secrets_array[0]}")
+        puts("\tapi_mate: #{api_mate_url}#server=https://#{tenant.name}.#{host_name}/bigbluebutton/api/&secret=#{tenant.secrets_array[0]}")
       end
       puts("\tlrs_endpoint: #{tenant.lrs_endpoint}") if tenant.lrs_endpoint.present?
       puts("\tlrs_username: #{tenant.lrs_username}") if tenant.lrs_username.present?

@@ -10,7 +10,7 @@ task servers: :environment do
     puts("id: #{server.id}")
     puts("\turl: #{server.url}")
     puts("\tsecret: #{server.secret}")
-    puts("\tapi_mate: #{api_mate_url}?server=#{server.url}&secret=#{server.secret}") if api_mate_url.present?
+    puts("\tapi_mate: #{api_mate_url}#server=#{server.url}&secret=#{server.secret}") if api_mate_url.present?
     if server.state.present?
       puts("\t#{server.state}")
     else
